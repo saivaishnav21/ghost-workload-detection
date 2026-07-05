@@ -1,0 +1,38 @@
+1. Docker
+	docker images
+	Shows all Docker images stored on your machine.
+	
+	docker run -p 8501:8501 ghost-detector-app
+	will start a container from the recent image, maps container ports 8501 to 8501
+
+	if you want to share this docker container, export the image as .tar (Tape Archive), these are files 	extension used to export multiple files and folder into a bundle without compression.
+
+2. Kubernetes
+
+	kubectl get nodes
+	shows the Kubernetes cluster active in our application
+
+	kubectl apply -f ghost-deployment.yaml
+	deploys the app into Kubernetes, make sure the app runs on multiple pods and has high availability
+	
+	kubectl apply -f ghost-service.yaml
+	makes a connection for the app outside the cluster in the browser so that we can access the gui
+
+	kubectl get pods
+	shows the different pods that is run and managed by Kubernetes, pods are the smallest deployable units by 	Kubernetes, which ensures that the    app 	is scalable when necessary and also acts as backup when one pod fails.
+
+	kubectl get svc
+	shows all the running applications, u can visit http://127.0.0.1:30008 to check the app
+
+3. Now lets show the feature of Kubernetes which is self healing
+	
+	kubectl delete pod //pod name
+
+	then check: kubectl get pods
+	we can see that the old pod is terminated and a new pod is created automatically
+
+4. Let's demonstrate Load handling (scaling to 6 pods)
+	kubectl scale deployment ghost-detector-deployment --replicas=6
+ 
+
+
